@@ -315,7 +315,7 @@
     },
     {
       "parameters": {
-        "chatId": "7534115158",
+        "chatId": "JOUW_CHAT_ID",
         "text": "={{ (() => { const o = $('Offerte samenstellen').first().json; const e = n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.'); return ['Nieuwe aanvraag prijsindicatie', 'Naam: ' + o.naam, 'Pad: ' + o.pad, 'Eenmalig: ' + (o.vanafEenmalig ? 'vanaf ' : '') + '€ ' + e(o.totaalEenmalig), 'Per maand: ' + (o.vanafMaandelijks ? 'vanaf ' : '') + '€ ' + e(o.totaalMaandelijks), 'Waarschuwingen: ' + (o.waarschuwingen.join(' | ') || 'geen'), o.waarschuwingen.length ? '⚠️ Concept staat in info@weblotus.be, nakijken' : '✅ Verstuurd naar de klant'].join('\\n'); })() }}",
         "additionalFields": {
           "appendAttribution": false
@@ -486,7 +486,7 @@
     },
     {
       "parameters": {
-        "chatId": "7534115158",
+        "chatId": "JOUW_CHAT_ID",
         "text": "={{ ['⛔ Prijsindicatie GEWEIGERD', 'Naam: ' + $json.body.naam, 'E-mail: ' + $json.body.email, 'Reden: ' + $json.weigeringen.join(', '), 'Aanvragen vandaag: ' + $json.aanvragenVandaag].join('\\n') }}",
         "additionalFields": {
           "appendAttribution": false

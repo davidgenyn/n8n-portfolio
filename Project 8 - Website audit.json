@@ -485,7 +485,7 @@
     },
     {
       "parameters": {
-        "chatId": "7534115158",
+        "chatId": "JOUW_CHAT_ID",
         "text": "=🔍 Website-audit: {{ $json.domein }} ({{ $json.datum }})\nSnelheid mobiel: {{ $json.score_snelheid }}/100\nHTTPS: {{ $json.https_ok }} ({{ $json.https_status }})\nSPF: {{ $json.spf_ok }}\nDMARC: {{ $json.dmarc_ok }} ({{ $json.dmarc_beleid }})\nDKIM: {{ $json.dkim_ok }} {{ $json.dkim_selector }}",
         "additionalFields": {}
       },

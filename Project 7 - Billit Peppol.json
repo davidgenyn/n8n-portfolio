@@ -70,7 +70,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"OrderType\": \"Invoice\",\n  \"OrderDirection\": \"Income\",\n  \"OrderNumber\": \"WEB-{{ $now.format('yyyyMMdd-HHmmss') }}\",\n  \"OrderDate\": \"{{ $now.format('yyyy-MM-dd') }}\",\n  \"ExpiryDate\": \"{{ $now.plus({ days: 30 }).format('yyyy-MM-dd') }}\",\n  \"Customer\": {\n    \"Name\": \"Testklant BV\",\n    \"PartyType\": \"Customer\",\n    \"Email\": \"david.genyn@gmail.com\"\n  },\n  \"OrderLines\": [\n    {\n      \"Quantity\": {{ $json.aantal }},\n      \"UnitPriceExcl\": {{ $json.prijs_excl }},\n      \"Description\": \"{{ $json.product }}\",\n      \"VATPercentage\": 21\n    }\n  ]\n}",
+        "jsonBody": "={\n  \"OrderType\": \"Invoice\",\n  \"OrderDirection\": \"Income\",\n  \"OrderNumber\": \"WEB-{{ $now.format('yyyyMMdd-HHmmss') }}\",\n  \"OrderDate\": \"{{ $now.format('yyyy-MM-dd') }}\",\n  \"ExpiryDate\": \"{{ $now.plus({ days: 30 }).format('yyyy-MM-dd') }}\",\n  \"Customer\": {\n    \"Name\": \"Testklant BV\",\n    \"PartyType\": \"Customer\",\n    \"Email\": \"klant@example.com\"\n  },\n  \"OrderLines\": [\n    {\n      \"Quantity\": {{ $json.aantal }},\n      \"UnitPriceExcl\": {{ $json.prijs_excl }},\n      \"Description\": \"{{ $json.product }}\",\n      \"VATPercentage\": 21\n    }\n  ]\n}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -125,7 +125,7 @@
     },
     {
       "parameters": {
-        "chatId": "7534115158",
+        "chatId": "JOUW_CHAT_ID",
         "text": "=Billit: factuur {{ $json }} aangemaakt en verzendopdracht gegeven (sandbox)",
         "additionalFields": {}
       },

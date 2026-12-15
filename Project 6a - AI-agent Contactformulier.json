@@ -273,7 +273,7 @@
     },
     {
       "parameters": {
-        "chatId": "7534115158",
+        "chatId": "JOUW_CHAT_ID",
         "text": "={{ (() => { const p = $('Parse agent').first().json; return ['Nieuwe aanvraag – ' + p.type + ' – urgentie ' + p.urgentie, p.naam + ' (' + p.bedrijf + ') ' + p.email + ' ' + p.telefoon, 'Samenvatting: ' + p.samenvatting, 'Waarschuwingen: ' + (p.waarschuwingen || 'geen'), p.waarschuwingen ? '⚠️ Waarschuwingsmail staat in info@weblotus.be, nakijken' : '✅ Verstuurd naar de klant', '', 'Mail: ' + p.mailtekst].join('\\n'); })() }}",
         "additionalFields": {
           "appendAttribution": false
@@ -459,7 +459,7 @@
     },
     {
       "parameters": {
-        "chatId": "7534115158",
+        "chatId": "JOUW_CHAT_ID",
         "text": "=⛔ Contactformulier geweigerd\nNaam: {{ $json.body.naam }}\nE-mail: {{ $json.body.email }}\nReden: {{ $json.weigeringen.join(', ') }}",
         "additionalFields": {
           "appendAttribution": false
