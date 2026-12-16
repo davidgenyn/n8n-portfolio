@@ -172,7 +172,7 @@ Een bezoeker van weblotus.be vult het contactformulier in. Na het versturen cont
 **Werking**
 
 1. **Webhook** ontvangt de formuliergegevens en een Cloudflare Turnstile-token (via Tailscale Funnel naar de Dell-server).
-2. **Turnstile controle** laat Cloudflare bevestigen dat er een mens achter het formulier zat.
+2. **Turnstile controle** laat Cloudflare bevestigen dat er een mens achter het formulier zat. Turnstile secret key laatst vernieuwd op 15-12-2026.
 3. **MX controle** en **NS controle** vragen via Google DNS op of het domein van het e-mailadres bestaat, mail kan ontvangen en niet geparkeerd staat.
 4. **Wegwerplijst** haalt de openbare lijst met wegwerp-maildomeinen op (project disposable-email-domains op GitHub).
 5. **Aanvragen vandaag** leest de Sheet *Intake AI* om het aantal aanvragen van vandaag te tellen.
@@ -223,7 +223,7 @@ Een bezoeker van weblotus.be berekent zelf een prijsindicatie in een simulator m
 **Werking**
 
 1. **Webhook** ontvangt de keuzes, de gegevens en een Cloudflare Turnstile-token van de simulator (via Tailscale Funnel naar de Dell-server).
-2. **Turnstile controle** laat Cloudflare bevestigen dat er een mens achter het formulier zat.
+2. **Turnstile controle** laat Cloudflare bevestigen dat er een mens achter het formulier zat. Turnstile secret key laatst vernieuwd op 15-12-2026.
 3. **MX controle** en **NS controle** vragen via Google DNS op of het domein van het e-mailadres bestaat, mail kan ontvangen en niet geparkeerd staat.
 4. **Wegwerplijst** haalt de openbare lijst met wegwerp-maildomeinen op (project disposable-email-domains op GitHub).
 5. **Aanvragen vandaag** leest het tabblad *Offertes* om het aantal aanvragen van vandaag te tellen.
