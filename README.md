@@ -304,6 +304,56 @@ Kanttekening: de API-key-route is door Billit alleen toegestaan voor eigen/niet-
 
 ![Project 8](project8.png)
 
+## Server: n8n op de Dell
+
+Stand nagekeken op 17-12-2026.
+
+| Wat | Waarde |
+|---|---|
+| Machine | Dell, Ubuntu Server, naam `lotusserver` |
+| Aanmelden | Via SSH als gebruiker `david`, alleen binnen het eigen netwerk |
+| n8n | Docker Compose, bestand `/home/david/n8n/docker-compose.yml` |
+| Versie | 2.41.3 |
+| Gegevens | Docker-volume `n8n_data` (workflows, opgeslagen aanmeldgegevens en de versleutelsleutel van n8n) |
+| Beheerscherm | Poort 5678, alleen binnen het eigen netwerk, over `http` |
+| Van buitenaf | Tailscale Funnel stuurt alleen `/webhook` door naar n8n; het beheerscherm is van buitenaf niet bereikbaar (getest op 17-12-2026) |
+
+**Het Compose-bestand** (bevat geen wachtwoorden of sleutels)
+
+```yaml
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Brussels
+      - TZ=Europe/Brussels
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+```
+
+**Nakijken zonder iets te wijzigen**
+
+```
+docker compose ls
+docker ps --format '{{.Names}} | {{.Image}} | {{.Status}} | {{.Ports}}'
+tailscale funnel status
+```
+
+**Open punten**
+
+| Punt | Uitleg |
+|---|---|
+| Versie niet vastgezet | Bij `image:` staat geen versienummer. Docker neemt dan de nieuwste, en dat is sinds 1-12-2026 versie 3. Een versienummer uit reeks 2.x vastzetten voor er bijgewerkt wordt. |
+| Back-up van `n8n_data` | Nakijken of er een back-up bestaat. Zonder back-up zijn bij een defecte schijf de opgeslagen aanmeldgegevens weg. |
+| Ubuntu | De server meldt "System restart required" en firmware-updates (17-12-2026). Nakijken of beveiligingsupdates automatisch geïnstalleerd worden, en een herstart plannen. |
+
 ## Achtergrond
 
 
