@@ -313,8 +313,9 @@ Stand nagekeken op 17-12-2026.
 | Machine | Dell, Ubuntu Server, naam `lotusserver` |
 | Aanmelden | Via SSH als gebruiker `david`, alleen binnen het eigen netwerk |
 | n8n | Docker Compose, bestand `/home/david/n8n/docker-compose.yml` |
-| Versie | 2.41.3 |
-| Gegevens | Docker-volume `n8n_data` (workflows, opgeslagen aanmeldgegevens en de versleutelsleutel van n8n) |
+| Versie | 2.50.13, vastgezet in het Compose-bestand (bijgewerkt op 17-12-2026; daarvoor 2.41.3 zonder vast nummer) |
+| Gegevens | Docker-volume `n8n_n8n_data` (workflows, opgeslagen aanmeldgegevens en de versleutelsleutel van n8n) |
+| Back-up | `/home/david/backup/n8n_data_2026-12-17.tar.gz` op de Dell zelf, gemaakt op 17-12-2026 vóór de update. Bevat opgeslagen aanmeldgegevens: komt nooit in een repo |
 | Beheerscherm | Poort 5678, alleen binnen het eigen netwerk, over `http` |
 | Van buitenaf | Tailscale Funnel stuurt alleen `/webhook` door naar n8n; het beheerscherm is van buitenaf niet bereikbaar (getest op 17-12-2026) |
 
@@ -323,7 +324,7 @@ Stand nagekeken op 17-12-2026.
 ```yaml
 services:
   n8n:
-    image: docker.n8n.io/n8nio/n8n
+    image: docker.n8n.io/n8nio/n8n:2.50.13
     restart: unless-stopped
     ports:
       - "5678:5678"
@@ -346,13 +347,38 @@ docker ps --format '{{.Names}} | {{.Image}} | {{.Status}} | {{.Ports}}'
 tailscale funnel status
 ```
 
+**Back-up maken** (de formulieren werken ongeveer een minuut niet)
+
+```
+mkdir -p ~/backup
+cd ~/n8n && docker compose stop
+docker run --rm -v n8n_n8n_data:/data:ro -v ~/backup:/backup alpine tar czf /backup/n8n_data_JJJJ-MM-DD.tar.gz -C /data .
+docker compose start
+sudo chown david:david ~/backup/n8n_data_JJJJ-MM-DD.tar.gz
+chmod 600 ~/backup/n8n_data_JJJJ-MM-DD.tar.gz
+ls -lh ~/backup && tar tzf ~/backup/n8n_data_JJJJ-MM-DD.tar.gz | grep -cE 'database.sqlite$|/config$'
+```
+
+`JJJJ-MM-DD` vervangen door de datum van de dag. Het laatste getal hoort `2` te zijn: de database en het bestand met de versleutelsleutel zitten er dan allebei in. De `chown`-stap is nodig omdat het hulpprogramma het bestand aanmaakt als beheerder.
+
+**n8n bijwerken**
+
+1. Eerst een back-up maken (zie hierboven).
+2. Nakijken of de nieuwe versie als image bestaat: `docker manifest inspect docker.n8n.io/n8nio/n8n:NIEUW > /dev/null && echo "bestaat"`
+3. In `/home/david/n8n/docker-compose.yml` het versienummer achter `image: docker.n8n.io/n8nio/n8n:` aanpassen.
+4. `cd ~/n8n && docker compose pull && docker compose up -d`
+5. Controleren: `docker exec n8n-n8n-1 n8n --version`, daarna n8n openen en een formulier versturen.
+
+**Nooit het versienummer weglaten.** Zonder nummer neemt Docker de nieuwste versie, en dat is sinds 1-12-2026 versie 3. Reeks 2.x krijgt nog beveiligingsupdates tot minstens 1-12-2027.
+
+Uitgevoerd op 17-12-2026 (2.41.3 naar 2.50.13). Nagekeken na de update: versie 2.50.13 in het beheerscherm; van buitenaf antwoorden de webhooks en is het beheerscherm niet bereikbaar. De kopie van het vorige Compose-bestand staat op de Dell als `docker-compose.yml.voor-update`.
+
 **Open punten**
 
 | Punt | Uitleg |
 |---|---|
-| Versie niet vastgezet | Bij `image:` staat geen versienummer. Docker neemt dan de nieuwste, en dat is sinds 1-12-2026 versie 3. Een versienummer uit reeks 2.x vastzetten voor er bijgewerkt wordt. |
-| Back-up van `n8n_data` | Nakijken of er een back-up bestaat. Zonder back-up zijn bij een defecte schijf de opgeslagen aanmeldgegevens weg. |
-| Ubuntu | De server meldt "System restart required" en firmware-updates (17-12-2026). Nakijken of beveiligingsupdates automatisch geïnstalleerd worden, en een herstart plannen. |
+| Back-up buiten de Dell | De back-up staat op dezelfde schijf als n8n. Een kopie buiten de Dell bewaren, en de back-up herhalen vóór elke update. |
+| Ubuntu | Herstart gedaan op 17-12-2026 (kern `7.0.0-48-generic`); Docker, n8n en de Funnel starten vanzelf. Ubuntu installeert updates zelf; firmware-updates (4 toestellen) nog niet bekeken. |
 
 ## Achtergrond
 
