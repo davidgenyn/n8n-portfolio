@@ -317,7 +317,7 @@ Stand nagekeken op 17-12-2026.
 | Gegevens | Docker-volume `n8n_n8n_data` (workflows, opgeslagen aanmeldgegevens en de versleutelsleutel van n8n) |
 | Back-up | `/home/david/backup/n8n_data_2026-12-17.tar.gz` op de Dell zelf, gemaakt op 17-12-2026 vóór de update. Bevat opgeslagen aanmeldgegevens: komt nooit in een repo |
 | Beheerscherm | Poort 5678, alleen binnen het eigen netwerk, over `http` |
-| Van buitenaf | Tailscale Funnel stuurt alleen `/webhook` door naar n8n; het beheerscherm is van buitenaf niet bereikbaar (getest op 17-12-2026) |
+| Van buitenaf | Tailscale Funnel stuurt alleen `/webhook` door naar n8n; het beheerscherm is van buitenaf niet bereikbaar (getest op 17-12-2026). Sinds de overstap naar fiber (Proximus Internet Box, 17-12-2026) heeft de Dell ook een publiek IPv6-adres. Getest op 18-12-2026 vanaf mobiel internet met IPv6: het beheerscherm is via dat adres niet bereikbaar; de box houdt inkomend verkeer tegen |
 
 **Het Compose-bestand** (bevat geen wachtwoorden of sleutels)
 
@@ -377,6 +377,7 @@ Uitgevoerd op 17-12-2026 (2.41.3 naar 2.50.13). Nagekeken na de update: versie 2
 
 | Punt | Uitleg |
 |---|---|
+| IPv6 en adres in huis | De test met IPv6 herhalen na elke wijziging aan de box of het abonnement (op de Dell: `ip -6 addr show scope global`, dan dat adres met poort 5678 openen vanaf mobiel internet). Het adres van de Dell in huis wordt door de box uitgedeeld en kan veranderen; een vast adres instellen. |
 | Back-up buiten de Dell | De back-up staat op dezelfde schijf als n8n. Een kopie buiten de Dell bewaren, en de back-up herhalen vóór elke update. |
 | Ubuntu | Herstart gedaan op 17-12-2026 (kern `7.0.0-48-generic`); Docker, n8n en de Funnel starten vanzelf. Ubuntu installeert updates zelf; firmware-updates (4 toestellen) nog niet bekeken. |
 
